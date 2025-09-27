@@ -288,13 +288,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Building Database Management"
-    - "Search Buildings API"
-    - "Nearby Buildings API"
     - "Building Search Interface"
     - "Building Cards Display"
+    - "Nearby Buildings Section"
+    - "Building Detail Modal"
+    - "GPS Location Integration"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
