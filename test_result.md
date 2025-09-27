@@ -174,11 +174,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "low"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
           agent: "main"
           comment: "Implemented /api/categories endpoint to get all building categories for filtering"
+        - working: true
+          agent: "testing"
+          comment: "Categories API working correctly: returns all 6 expected categories (academic, administration, dining, library, residence, sports) in proper JSON format"
 
 frontend:
   - task: "Building Search Interface"
