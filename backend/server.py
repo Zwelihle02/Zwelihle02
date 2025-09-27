@@ -210,18 +210,6 @@ async def search_buildings(
         categories=categories
     )
 
-@app.get("/api/buildings/{building_id}", response_model=Building)
-async def get_building(building_id: str):
-    building = await db.buildings.find_one({"id": building_id})
-    if not building:
-        raise HTTPException(status_code=404, detail="Building not found")
-    return Building(**building)
-
-@app.get("/api/categories")
-async def get_categories():
-    categories = await db.buildings.distinct("category")
-    return {"categories": categories}
-
 @app.get("/api/buildings/nearby")
 async def get_nearby_buildings(
     lat: float = Query(..., description="Latitude"),
@@ -251,6 +239,18 @@ async def get_nearby_buildings(
     nearby_buildings.sort(key=lambda x: x["distance"])
     
     return {"nearby_buildings": nearby_buildings[:10]}
+
+@app.get("/api/buildings/{building_id}", response_model=Building)
+async def get_building(building_id: str):
+    building = await db.buildings.find_one({"id": building_id})
+    if not building:
+        raise HTTPException(status_code=404, detail="Building not found")
+    return Building(**building)
+
+@app.get("/api/categories")
+async def get_categories():
+    categories = await db.buildings.distinct("category")
+    return {"categories": categories}
 
 @app.get("/")
 async def root():
