@@ -141,7 +141,7 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 1
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "main"
@@ -149,6 +149,9 @@ backend:
         - working: true
           agent: "main"
           comment: "Fixed routing by moving nearby endpoint before {building_id} route. Now calculates distances properly"
+        - working: true
+          agent: "testing"
+          comment: "Nearby buildings API working perfectly: returns 8 buildings with UNIZULU coordinates, calculates distances correctly (0.0, 0.09, 0.11km), handles different radius values (0.5, 1.0, 2.0km), gracefully handles invalid coordinates. Routing issue resolved"
           
   - task: "Individual Building Details API"
     implemented: true
