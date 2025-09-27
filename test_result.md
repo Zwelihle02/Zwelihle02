@@ -126,11 +126,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
           agent: "main"
           comment: "Implemented /api/buildings endpoint with search by name/description/facilities and category filtering with pagination"
+        - working: true
+          agent: "testing"
+          comment: "Search API fully functional: text search works (found library buildings), category filtering works (3 academic buildings), pagination works (limit=3), combined search+category works. All response formats correct with buildings, total, and categories fields"
           
   - task: "Nearby Buildings API"
     implemented: true
