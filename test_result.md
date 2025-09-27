@@ -159,11 +159,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
           agent: "main"
           comment: "Implemented /api/buildings/{building_id} endpoint to fetch individual building details"
+        - working: true
+          agent: "testing"
+          comment: "Individual building API working correctly: returns complete building details with all required fields (id, name, category, description, coordinates, facilities), properly handles invalid IDs with 404 response"
 
   - task: "Categories API"
     implemented: true
