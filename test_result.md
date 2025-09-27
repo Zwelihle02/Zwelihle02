@@ -111,11 +111,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
           agent: "main"
           comment: "Created MongoDB building database with 8 sample University of Zululand buildings including admin, academic, library, residence, sports, dining categories"
+        - working: true
+          agent: "testing"
+          comment: "Database verified: 8 buildings loaded correctly with proper structure, coordinates, facilities, and categories. All expected categories present: academic, administration, dining, library, residence, sports"
           
   - task: "Search Buildings API"
     implemented: true
